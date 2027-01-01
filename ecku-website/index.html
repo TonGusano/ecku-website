@@ -979,14 +979,13 @@
       <ul class="nav-links">
         <li><a href="#home"             class="active">Home</a></li>
         <li><a href="#actueel">Actueel</a></li>
-        <li><a href="#salderen">Salderen</a></li>
+        <li><a href="#vraagbaak">Vraagbaak</a></li>
         <li><a href="#jaarplan">Jaarplan 2027</a></li>
         <li><a href="#energie-besparen">Energie besparen</a></li>
         <li><a href="#subsidie-checker">Subsidies</a></li>
         <li><a href="#bespaarwidget">Bespaarwidget</a></li>
         <li><a href="#projecten">Projecten</a></li>
         <li><a href="#voor-leden">Voor leden</a></li>
-        <li><a href="#ai-adviseur">AI Adviseur</a></li>
         <li><a href="#podcast">Podcast</a></li>
         <li><a href="#over-ons">Over ons</a></li>
         <li><a href="#nieuwsbrief">Nieuwsbrief</a></li>
@@ -1006,7 +1005,7 @@
 <div class="mobile-menu" id="mobile-menu">
   <a href="#home"             onclick="closeMenu()">Home</a>
   <a href="#actueel"          onclick="closeMenu()">Actueel</a>
-  <a href="#salderen"         onclick="closeMenu()">Salderen</a>
+  <a href="#vraagbaak"        onclick="closeMenu()">Vraagbaak</a>
   <a href="#jaarplan"         onclick="closeMenu()">Jaarplan 2027</a>
   <a href="#energie-besparen" onclick="closeMenu()">Energie besparen</a>
   <a href="#subsidie-checker" onclick="closeMenu()">Subsidies</a>
@@ -1451,7 +1450,7 @@
       `).join('')}
       <div style="margin-top:24px;padding:20px;background:#f0f9f0;border-radius:12px;text-align:center;">
         <p style="color:var(--g-dark);margin-bottom:12px;">Wil je weten welke subsidies specifiek voor jouw situatie beschikbaar zijn?</p>
-        <a href="#ai-adviseur" class="btn btn-green">Vraag het aan Micky</a>
+        <a href="#vraagbaak" class="btn btn-green">Zoek in de vraagbaak</a>
         &nbsp;
         <a href="#contact" class="btn btn-outline-g">Contact ECKU</a>
       </div>
@@ -1566,7 +1565,7 @@
           De resultaten van deze berekening zijn uitsluitend indicatief. Aan de uitkomsten kunnen geen rechten worden ontleend.
         </div>
         <div style="text-align:center;">
-          <a href="#ai-adviseur" class="btn btn-yellow">Vraag persoonlijk advies aan Micky</a>
+          <a href="#contact" class="btn btn-yellow">Vraag persoonlijk advies</a>
         </div>
       </div>
 
@@ -2240,133 +2239,69 @@
   </div>
 </section>
 
-<!-- ══ SALDEERADVISEUR ══════════════════════════════════════════ -->
-<section class="section" id="salderen">
+<!-- ══ VRAAGBAAK ════════════════════════════════════════════════ -->
+<section class="section" id="vraagbaak">
   <style>
-    .sa-kaart{max-width:820px;margin:0 auto;background:#fff;color:#1d2b22;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.18);text-align:left}
-    .sa-kop{background:#0c3d22;color:#fff;padding:26px 28px}
-    .sa-kop span{display:inline-block;background:#e8f045;color:#0c3d22;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
-    .sa-kop h2{color:#fff;font-size:28px;line-height:1.2;margin:12px 0 6px}
-    .sa-kop p{color:rgba(255,255,255,.88);font-size:15px;margin:0}
-    .sa-gesprek{max-height:460px;overflow-y:auto;padding:20px 22px;background:#f3f8f1}
-    .sa-bericht{max-width:88%;padding:11px 15px;border-radius:14px;font-size:15px;line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
-    .sa-bericht p{margin:0 0 8px;color:inherit;font-size:inherit}
-    .sa-bericht p:last-child,.sa-bericht ul:last-child{margin-bottom:0}
-    .sa-bericht ul{margin:0 0 8px;padding-left:20px;list-style:disc}
-    .sa-bericht a{color:#14653a;text-decoration:underline}
-    .sa-ai{background:#fff;border:1px solid #dbe7d8}
-    .sa-jij{background:#0c3d22;color:#fff;margin-left:auto;white-space:pre-wrap}
-    .sa-keuzes{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px 0}
-    .sa-keuzes button{border:1px solid #bcd3b8;background:#fff;color:#0c3d22;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-    .sa-keuzes button:hover{background:#e8f045;border-color:#e8f045}
-    .sa-invoer{display:flex;gap:10px;padding:16px 22px 8px}
-    .sa-invoer textarea{flex:1;min-width:0;border:1px solid #bcd3b8;border-radius:12px;padding:11px 14px;font:inherit;font-size:16px;color:#1d2b22;background:#fff;resize:none}
-    .sa-invoer button{border:0;border-radius:12px;background:#e8f045;color:#0c3d22;font:inherit;font-weight:800;padding:0 20px;cursor:pointer}
-    .sa-invoer button:disabled{opacity:.5;cursor:default}
-    .sa-klein{font-size:12.5px;color:#55675b;padding:0 22px 18px;margin:0}
+    .vb-kaart{max-width:820px;margin:0 auto;background:#fff;color:#1d2b22;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.18);text-align:left}
+    .vb-kop{background:#0c3d22;color:#fff;padding:26px 28px}
+    .vb-kop span{display:inline-block;background:#e8f045;color:#0c3d22;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+    .vb-kop h2{color:#fff;font-size:28px;line-height:1.2;margin:12px 0 6px}
+    .vb-kop p{color:rgba(255,255,255,.88);font-size:15px;margin:0}
+    .vb-lijf{padding:20px 22px 22px;background:#f3f8f1}
+    .vb-zoek{width:100%;box-sizing:border-box;border:2px solid #bcd3b8;border-radius:12px;padding:13px 16px;font:inherit;font-size:16px;color:#1d2b22;background:#fff}
+    .vb-zoek:focus{outline:none;border-color:#0c3d22}
+    .vb-keuzes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .vb-keuzes button{border:1px solid #bcd3b8;background:#fff;color:#0c3d22;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+    .vb-keuzes button[aria-pressed="true"]{background:#e8f045;border-color:#e8f045;font-weight:700}
+    .vb-item{background:#fff;border:1px solid #dbe7d8;border-radius:12px;margin-bottom:8px}
+    .vb-item summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:15px;color:#0c3d22}
+    .vb-antwoord{padding:0 16px 14px;font-size:15px;line-height:1.6}
+    .vb-antwoord p{margin:0 0 8px;color:#1d2b22;font-size:inherit}
+    .vb-antwoord ul{margin:0 0 8px;padding-left:20px;list-style:disc}
+    .vb-bron{font-size:12.5px;color:#55675b}
+    .vb-bron a{color:#14653a;text-decoration:underline}
+    .vb-melding{font-size:14px;color:#55675b;margin:4px 0 10px}
+    .vb-reken{margin-top:18px;background:#fff;border:2px solid #0c3d22;border-radius:14px;padding:18px}
+    .vb-reken h3{margin:0 0 4px;font-size:18px;color:#0c3d22}
+    .vb-velden{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+    .vb-velden label{display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:13px;font-weight:600;color:#1d2b22}
+    .vb-velden input{width:100%;box-sizing:border-box;border:1px solid #bcd3b8;border-radius:8px;padding:9px 10px;font:inherit;font-size:16px;color:#1d2b22;background:#fff}
+    .vb-uitkomst{background:#e8f045;color:#0c3d22;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+    .vb-klein{font-size:12.5px;color:#55675b;margin:14px 0 0}
+    .vb-klein a{color:#14653a;text-decoration:underline}
+    @media (max-width:620px){.vb-velden{grid-template-columns:1fr}}
   </style>
   <div class="container">
-    <div class="sa-kaart">
-      <div class="sa-kop">
-        <span>Nieuw in 2027</span>
-        <h2>Salderen is gestopt. Wat nu?</h2>
-        <p>Vraag het de Saldeeradviseur van ECKU: gratis en onafhankelijk advies over je zonnepanelen.</p>
+    <div class="vb-kaart">
+      <div class="vb-kop">
+        <span>Vraagbaak</span>
+        <h2>Vragen over energie? Zoek het hier op</h2>
+        <p>Over het einde van salderen, thuisbatterijen, isoleren, verwarmen en subsidies.</p>
       </div>
-      <div class="sa-gesprek" id="sa-gesprek" aria-live="polite">
-        <div class="sa-bericht sa-ai"><p>Hallo! Sinds 1 januari 2027 kun je niet meer salderen. Ik leg uit wat dat voor je betekent en wat je eraan kunt doen. Stel je vraag of kies hieronder een onderwerp.</p></div>
+      <div class="vb-lijf">
+        <input type="search" class="vb-zoek" id="vb-zoek" placeholder="Typ je vraag of een woord, bijvoorbeeld: thuisbatterij" aria-label="Zoek in de vraagbaak">
+        <div class="vb-keuzes" id="vb-keuzes"></div>
+        <p class="vb-melding" id="vb-melding" aria-live="polite"></p>
+        <div id="vb-lijst"></div>
+
+        <div class="vb-reken">
+          <h3>Reken uit: wat scheelt het einde van salderen mij?</h3>
+          <p class="vb-melding">Vul je eigen cijfers in (zie je jaarnota of contract). De voorbeeldgetallen mag je aanpassen.</p>
+          <div class="vb-velden">
+            <label>Teruglevering per jaar (kWh)<input type="number" id="vb-kwh" min="0" step="100" value="2000" inputmode="numeric"></label>
+            <label>Jouw stroomprijs (cent per kWh)<input type="number" id="vb-prijs" min="0" step="1" value="25" inputmode="decimal"></label>
+            <label>Netto vergoeding (cent per kWh)<input type="number" id="vb-vergoeding" step="0.25" value="1.25" inputmode="decimal"></label>
+          </div>
+          <div class="vb-uitkomst" id="vb-uitkomst" aria-live="polite"></div>
+          <p class="vb-klein">Een schatting. Lever je meer terug dan je zelf van het net haalt, vul dan alleen in wat je afneemt: meer kon je ook met salderen niet wegstrepen.</p>
+        </div>
+
+        <p class="vb-klein">Staat je vraag er niet bij? Mail naar <a href="mailto:info@ecku.nl">info@ecku.nl</a>. Informatie: stand 1 januari 2027.</p>
       </div>
-      <div class="sa-keuzes" id="sa-keuzes">
-        <button type="button">Wat verandert er voor mij?</button>
-        <button type="button">Bereken wat het mij kost</button>
-        <button type="button">Hoe gebruik ik meer eigen stroom?</button>
-        <button type="button">Loont een thuisbatterij?</button>
-        <button type="button">Waar let ik op bij mijn contract?</button>
-      </div>
-      <form class="sa-invoer" id="sa-vorm">
-        <textarea id="sa-vraag" rows="2" maxlength="1500" placeholder="Typ hier je vraag..." aria-label="Je vraag" required></textarea>
-        <button type="submit" id="sa-knop">Vraag</button>
-      </form>
-      <p class="sa-klein">Dit is een AI-assistent en die kan fouten maken. Controleer belangrijke zaken bij je leverancier. Je vraag wordt verwerkt door het bedrijf Anthropic (VS), dus vul geen persoonsgegevens in.</p>
     </div>
   </div>
-  <script>
-    (function () {
-      var gesprek = document.getElementById('sa-gesprek'), vorm = document.getElementById('sa-vorm');
-      var vraag = document.getElementById('sa-vraag'), knop = document.getElementById('sa-knop');
-      var geschiedenis = [], bezig = false;
-
-      function opmaak(tekst) {
-        var veilig = tekst.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        veilig = veilig.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/https?:\/\/[^\s<)\]]*[^\s<)\].,;:]/g, function (u) {
-            return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] + '</a>';
-          });
-        var uit = '', lijst = false;
-        veilig.split('\n').forEach(function (regel) {
-          var punt = regel.match(/^\s*[-•]\s+(.*)/);
-          if (punt) { if (!lijst) { uit += '<ul>'; lijst = true; } uit += '<li>' + punt[1] + '</li>'; return; }
-          if (lijst) { uit += '</ul>'; lijst = false; }
-          if (regel.trim()) uit += '<p>' + regel.replace(/^#+\s*/, '') + '</p>';
-        });
-        return uit + (lijst ? '</ul>' : '');
-      }
-
-      function bericht(klasse, tekst) {
-        var d = document.createElement('div');
-        d.className = 'sa-bericht ' + klasse;
-        if (klasse === 'sa-jij') d.textContent = tekst; else d.innerHTML = opmaak(tekst);
-        gesprek.appendChild(d);
-        gesprek.scrollTop = gesprek.scrollHeight;
-        return d;
-      }
-
-      async function stel(tekst) {
-        tekst = tekst.trim();
-        if (!tekst || bezig) return;
-        bezig = true; knop.disabled = true; vraag.value = '';
-        bericht('sa-jij', tekst);
-        geschiedenis.push({ role: 'user', content: tekst });
-        var vak = bericht('sa-ai', 'Even nadenken...'), antwoord = '', fout = '';
-        var standaard = 'De adviseur is nu niet bereikbaar. Probeer het later of mail info@ecku.nl.';
-        try {
-          var res = await fetch('/api/salderen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: geschiedenis }) });
-          if (!res.ok) {
-            var j = await res.json().catch(function () { return {}; });
-            fout = j.error || standaard;
-          } else {
-            var lezer = res.body.getReader(), decoder = new TextDecoder(), rest = '';
-            while (true) {
-              var deel = await lezer.read();
-              if (deel.done) break;
-              rest += decoder.decode(deel.value, { stream: true });
-              var regels = rest.split('\n'); rest = regels.pop();
-              regels.forEach(function (r) {
-                if (r.indexOf('data: ') !== 0 || r === 'data: [DONE]') return;
-                var g = JSON.parse(r.slice(6));
-                if (g.error) fout = g.error;
-                if (g.text) {
-                  var onderaan = gesprek.scrollHeight - gesprek.scrollTop - gesprek.clientHeight < 60;
-                  antwoord += g.text; vak.innerHTML = opmaak(antwoord);
-                  if (onderaan) gesprek.scrollTop = gesprek.scrollHeight;
-                }
-              });
-            }
-          }
-        } catch (e) { fout = standaard; }
-        if (fout || !antwoord) {
-          vak.innerHTML = opmaak(fout || standaard);
-          geschiedenis.pop();
-        } else {
-          geschiedenis.push({ role: 'assistant', content: antwoord });
-        }
-        bezig = false; knop.disabled = false;
-      }
-
-      vorm.addEventListener('submit', function (e) { e.preventDefault(); stel(vraag.value); });
-      vraag.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); stel(vraag.value); } });
-      document.getElementById('sa-keuzes').addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') stel(e.target.textContent); });
-    })();
-  </script>
+  <script src="vraagbaak-data.js"></script>
+  <script src="vraagbaak.js"></script>
 </section>
 
 <!-- ══ JAARPLAN 2027 ══════════════════════════════════════════════ -->
@@ -2589,88 +2524,6 @@
 </section>
 
 
-<!-- ══ AI ENERGIEADVISEUR ═════════════════════════════════════════ -->
-<section class="section" id="ai-adviseur">  <div class="container">
-
-    <div class="reveal" style="text-align:left;margin:0 0 48px 0;">
-      <span class="eyebrow">Nieuw · Gratis</span>
-      <h2 style="color:#fff;white-space:nowrap;">Persoonlijk energieadvies via AI</h2>
-      <p class="lead" style="white-space:nowrap;">Onze AI energieadviseur stelt een paar vragen over je woning en geeft een eerste, onafhankelijk advies zonder verkooppraatje.</p>
-    </div>
-
-    <!-- Twee kolommen: Micky links, chat rechts -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch;">
-
-      <!-- Links: foto Micky — zelfde hoogte als chatvenster -->
-      <div class="reveal-l" style="display:flex;flex-direction:column;height:100%;">
-        <div class="photo-box" style="width:100%;flex:1;">
-          <img src="images/Micky.png" alt="Micky — ECKU AI Energieadviseur" style="object-fit:contain;background:#f0f9f0;" />
-        </div>
-      </div>
-
-      <!-- Rechts: chatvenster -->
-      <div class="reveal-r" style="display:flex;flex-direction:column;height:100%;">
-        <div id="chat-box" style="background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.1);overflow:hidden;border:1px solid rgba(26,92,46,.12);flex:1;">
-
-          <!-- Chatbalk -->
-          <div style="background:var(--g-dark);padding:18px 24px;display:flex;align-items:center;gap:14px;">
-            <img src="images/Micky.png" alt="Micky" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--yellow);flex-shrink:0;" />
-            <div>
-              <div style="color:#fff;font-weight:700;font-size:16px;">Micky — ECKU Energieadviseur</div>
-              <div style="color:rgba(255,255,255,.6);font-size:12px;">Onafhankelijk · Gratis eerste advies</div>
-            </div>
-            <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
-              <span style="width:8px;height:8px;border-radius:50%;background:#4caf50;display:inline-block;"></span>
-              <span style="color:rgba(255,255,255,.6);font-size:12px;">Online</span>
-            </div>
-          </div>
-
-          <!-- Berichten -->
-          <div id="chat-messages" style="height:380px;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;background:#f9fafb;">
-            <div class="chat-msg-ai">
-              <div class="chat-bubble-ai">
-                👋 Welkom! Ik ben Micky, de digitale energieadviseur van ECKU.<br><br>
-                Ik help je graag met een eerste, onafhankelijke inschatting van wat jij kunt doen om energie te besparen en je woning te verduurzamen.<br><br>
-                <em>Dit is een eerste oriëntatie — geen officiële energiescan.</em><br><br>
-                Laten we beginnen! 🌿 <strong>Gaat het om een woning of een bedrijfspand?</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- Invoer -->
-          <div style="padding:16px 20px;background:#fff;border-top:1px solid #eee;display:flex;gap:10px;">
-            <input id="chat-input" type="text" placeholder="Typ hier je antwoord..."
-              style="flex:1;padding:12px 16px;border:1.5px solid #ddd;border-radius:50px;font-size:15px;outline:none;font-family:inherit;transition:border-color .2s;"
-              onkeydown="if(event.key==='Enter')sendChatMessage()"
-              onfocus="this.style.borderColor='var(--g-mid)'"
-              onblur="this.style.borderColor='#ddd'" />
-            <button onclick="sendChatMessage()" style="background:var(--g-dark);color:var(--yellow);border:none;border-radius:50px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;flex-shrink:0;"
-              onmouseover="this.style.background='var(--g-mid)'" onmouseout="this.style.background='var(--g-dark)'">
-              Stuur ➤
-            </button>
-          </div>
-
-        </div>
-        <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:14px;">
-          De resultaten van deze berekening zijn uitsluitend indicatief. Aan de uitkomsten kunnen geen rechten worden ontleend.
-        </p>
-      </div>
-
-    </div>
-    <p style="font-size:12px;color:rgba(255,255,255,.6);margin-top:20px;">De resultaten van deze berekening zijn uitsluitend indicatief. Aan de uitkomsten kunnen geen rechten worden ontleend.</p>
-  </div>
-</section>
-
-<style>
-  .chat-msg-ai { display:flex; justify-content:flex-start; }
-  .chat-bubble-ai { max-width:85%;padding:14px 18px;border-radius:18px;border-bottom-left-radius:4px;font-size:14px;line-height:1.6;background:#fff;border:1px solid #e5e7eb;color:var(--text); }
-  @media(max-width:768px){
-    #ai-adviseur .reveal-l { display:none; }
-    #ai-adviseur > .container > div[style*="grid"] { grid-template-columns:1fr !important; }
-  }
-</style>
-
-
 <!-- ══ CTA BANNER ════════════════════════════════════════════════ -->
 <div class="cta-banner">
   <div class="container reveal">
@@ -2685,89 +2538,7 @@
 
 
 
-<script>
-  const chatState = {
-    messages: [],
-    isTyping: false
-  };
 
-  async function sendMessage() {
-    const input = document.getElementById('chat-input');
-    const text = input.value.trim();
-    if (!text || chatState.isTyping) return;
-    input.value = '';
-
-    // Voeg gebruikersbericht toe
-    appendMessage('user', text);
-    chatState.messages.push({ role: 'user', content: text });
-
-    // Toon typende indicator
-    chatState.isTyping = true;
-    const typingEl = appendTyping();
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: chatState.messages })
-      });
-
-      typingEl.remove();
-      const msgEl = appendMessage('bot', '');
-      const bubble = msgEl.querySelector('.bot-bubble');
-      let fullText = '';
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value);
-        const lines = chunk.split('\n');
-        for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            const raw = line.slice(6).trim();
-            if (raw === '[DONE]') break;
-            try {
-              const parsed = JSON.parse(raw);
-              if (parsed.text) {
-                fullText += parsed.text;
-                bubble.innerHTML = fullText.replace(/\n/g, '<br>');
-                document.getElementById('chat-messages').scrollTop = 999999;
-              }
-            } catch(e) {}
-          }
-        }
-      }
-      chatState.messages.push({ role: 'assistant', content: fullText });
-    } catch(e) {
-      typingEl.remove();
-      appendMessage('bot', 'Verbindingsfout. Zorg dat de server actief is (node server.js).');
-    }
-    chatState.isTyping = false;
-  }
-
-  function appendMessage(role, text) {
-    const div = document.createElement('div');
-    div.className = 'chat-msg ' + role;
-    div.innerHTML = `<div class="chat-bubble ${role}-bubble">${text.replace(/\n/g,'<br>')}</div>`;
-    const msgs = document.getElementById('chat-messages');
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-    return div;
-  }
-
-  function appendTyping() {
-    const div = document.createElement('div');
-    div.className = 'chat-msg bot';
-    div.innerHTML = '<div class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
-    const msgs = document.getElementById('chat-messages');
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-    return div;
-  }
-</script>
 
 
 <!-- ══ CONTACT ════════════════════════════════════════════════════ -->
@@ -3001,145 +2772,6 @@
   function handleContact(e) { verstuurFormulier(e, 'Bericht via het contactformulier'); }
 </script>
 
-<!-- ══ CHAT STIJL + LOGICA ══════════════════════════════════════ -->
-<style>
-  .chat-msg-ai  { display:flex; justify-content:flex-start; }
-  .chat-msg-user{ display:flex; justify-content:flex-end; }
-  .chat-bubble-ai {
-    background:#fff; color:#1a2e1a;
-    border:1px solid #e0e0e0;
-    border-radius:18px 18px 18px 4px;
-    padding:14px 18px; font-size:15px; line-height:1.6;
-    max-width:85%; box-shadow:0 2px 8px rgba(0,0,0,.06);
-  }
-  .chat-bubble-user {
-    background:var(--g-dark); color:#fff;
-    border-radius:18px 18px 4px 18px;
-    padding:14px 18px; font-size:15px; line-height:1.6;
-    max-width:85%;
-  }
-  .chat-typing {
-    display:flex; gap:5px; align-items:center; padding:6px 0;
-  }
-  .chat-typing span {
-    width:8px; height:8px; border-radius:50%;
-    background:var(--g-mid); display:inline-block;
-    animation:bounce .9s infinite;
-  }
-  .chat-typing span:nth-child(2){ animation-delay:.15s; }
-  .chat-typing span:nth-child(3){ animation-delay:.30s; }
-  @keyframes bounce {
-    0%,60%,100%{ transform:translateY(0); }
-    30%{ transform:translateY(-6px); }
-  }
-</style>
-
-<script>
-  // ── Chat state ──────────────────────────────────────────────
-  const chatHistory = [];   // { role: 'user'|'assistant', content: string }
-
-  function appendMessage(role, html) {
-    const wrap = document.getElementById('chat-messages');
-    const div  = document.createElement('div');
-    div.className = role === 'user' ? 'chat-msg-user' : 'chat-msg-ai';
-    const bubble = document.createElement('div');
-    bubble.className = role === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai';
-    bubble.innerHTML = html;
-    div.appendChild(bubble);
-    wrap.appendChild(div);
-    wrap.scrollTop = wrap.scrollHeight;
-    return bubble;
-  }
-
-  function showTyping() {
-    const wrap = document.getElementById('chat-messages');
-    const div  = document.createElement('div');
-    div.id = 'chat-typing-indicator';
-    div.className = 'chat-msg-ai';
-    div.innerHTML = `<div class="chat-bubble-ai"><div class="chat-typing"><span></span><span></span><span></span></div></div>`;
-    wrap.appendChild(div);
-    wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  function removeTyping() {
-    const el = document.getElementById('chat-typing-indicator');
-    if (el) el.remove();
-  }
-
-  function escapeHtml(t) {
-    return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-            .replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-  }
-
-  async function sendChatMessage() {
-    const input = document.getElementById('chat-input');
-    const text  = input.value.trim();
-    if (!text) return;
-    input.value = '';
-    input.disabled = true;
-
-    appendMessage('user', escapeHtml(text));
-    chatHistory.push({ role: 'user', content: text });
-
-    showTyping();
-
-    try {
-      const res = await fetch('/api/chat', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ messages: chatHistory })
-      
-      });
-
-      removeTyping();
-
-      if (!res.ok) throw new Error('Serverfout');
-
-      const bubble = appendMessage('assistant', '');
-      let fullText = '';
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = '';
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop();
-
-        for (const line of lines) {
-          if (!line.startsWith('data: ')) continue;
-          const data = line.slice(6).trim();
-          if (data === '[DONE]') break;
-          try {
-            const parsed = JSON.parse(data);
-            if (parsed.text) {
-              fullText += parsed.text;
-              bubble.innerHTML = escapeHtml(fullText);
-              document.getElementById('chat-messages').scrollTop = 99999;
-            }
-            if (parsed.error) {
-              bubble.innerHTML = `<span style="color:#c00;">${parsed.error}</span>`;
-            }
-          } catch {}
-        }
-      }
-
-      chatHistory.push({ role: 'assistant', content: fullText });
-
-    } catch (err) {
-      removeTyping();
-      appendMessage('assistant', '<span style="color:#c00;">Er ging iets mis. Controleer de verbinding en probeer het opnieuw.</span>');
-      console.error(err);
-    }
-
-    input.disabled = false;
-    input.focus();
-  }
-</script>
-
 <script>
   // Interactieve kaart — Leaflet + OpenStreetMap (gratis, geen API-sleutel nodig)
   (function initMap() {
@@ -3179,21 +2811,7 @@
   })();
 </script>
 
-<script>
-  // Micky foto exact even hoog als chatvenster
-  function matchMickyHeight() {
-    const chat = document.getElementById('chat-box');
-    const micky = document.querySelector('#ai-adviseur .photo-box');
-    if (chat && micky) {
-      micky.style.flex = 'none';
-      micky.style.minHeight = 'unset';
-      micky.style.height = chat.offsetHeight + 'px';
-    }
-  }
-  window.addEventListener('load', matchMickyHeight);
-  window.addEventListener('resize', matchMickyHeight);
-  setTimeout(matchMickyHeight, 300);
-</script>
+
 
 <!-- ══ ECKU WERELDBOL: logo als draaiende bol ══════════════════════ -->
   <script>

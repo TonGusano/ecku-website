@@ -1,13 +1,12 @@
 {
   "name": "ecku-website-server",
   "version": "1.0.0",
-  "description": "ECKU website met AI energieadviseur",
+  "description": "ECKU website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0",
     "express": "^4.18.2"
   }
 }

@@ -1,21 +1,8 @@
 const express = require('express');
 const path = require('path');
-const Anthropic = require('@anthropic-ai/sdk');
-const { SYSTEEMPROMPT: SALDEER_PROMPT } = require('./salderen');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-
-// CORS toestaan zodat poort 3000 de API op 3001 kan aanroepen
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Content-Type');
-  res.header('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-  if (req.method === 'OPTIONS') return res.sendStatus(200);
-  next();
-});
-
-app.use(express.json());
 
 // Oude adressen van ecku.nl (WordPress) doorsturen naar het juiste onderdeel
 const OUDE_ADRESSEN = {
@@ -143,86 +130,8 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-// Rem op misbruik: elke vraag kost geld op de API-sleutel
-const vragenPerBezoeker = new Map();
-let dag = '', vragenVandaag = 0;
-function magVragen(req) {
-  const nu = Date.now();
-  const vandaag = new Date().toISOString().slice(0, 10);
-  if (vandaag !== dag) { dag = vandaag; vragenVandaag = 0; vragenPerBezoeker.clear(); }
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
-  const recent = (vragenPerBezoeker.get(ip) || []).filter((t) => nu - t < 10 * 60 * 1000);
-  if (recent.length >= 20 || vragenVandaag >= 300) return false;
-  recent.push(nu);
-  vragenPerBezoeker.set(ip, recent);
-  vragenVandaag++;
-  return true;
-}
+app.use(express.static(path.join(__dirname, 'ecku-website')));
 
-// Foutsoort zonder gevoelige details, zodat duidelijk is wat er misgaat
-function foutCode(err) {
-  if (/credit balance/i.test(err?.message || '')) return 'tegoed';
-  return err?.status || 'onbekend';
-}
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
-app.post('/api/salderen', async (req, res) => {
-  const { messages } = req.body || {};
-  const recent = Array.isArray(messages) ? messages.slice(-11) : [];
-  while (recent.length && recent[0].role !== 'user') recent.shift();
-  const geldig = recent.length > 0 && recent.every((m) =>
-    (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' &&
-    m.content.length > 0 && m.content.length <= (m.role === 'user' ? 1500 : 8000));
-  if (!geldig) return res.status(400).json({ error: 'Geen geldige vraag meegestuurd.' });
-  if (!magVragen(req)) {
-    return res.status(429).json({ error: 'Er zijn nu veel vragen gesteld. Probeer het later opnieuw of mail info@ecku.nl.' });
-  }
-
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.flushHeaders();
-  const stuur = (gegevens) => res.write(`data: ${JSON.stringify(gegevens)}\n\n`);
-
-  try {
-    const stream = client.beta.messages.stream({
-      model: 'claude-opus-5-6',
-      max_tokens: 16000,
-      output_config: { effort: 'low' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      cache_control: { type: 'ephemeral' },
-      system: SALDEER_PROMPT,
-      messages: recent.map((m) => ({ role: m.role, content: m.content })),
-    });
-    res.on('close', () => { if (!res.writableEnded) stream.abort(); });
-    stream.on('text', (text) => stuur({ text }));
-    const antwoord = await stream.finalMessage();
-    if (antwoord.stop_reason === 'refusal') {
-      stuur({ error: 'Op deze vraag kan ik geen antwoord geven. Mail gerust naar info@ecku.nl.' });
-    }
-    res.write('data: [DONE]\n\n');
-  } catch (err) {
-    console.error('Saldeeradviseur:', err.status, err.message);
-    stuur({ error: 'De adviseur is nu niet bereikbaar. Probeer het later of mail info@ecku.nl.', code: foutCode(err) });
-  }
-  res.end();
-});
-
-app.get('/health', (req, res) => {
-  const key = process.env.ANTHROPIC_API_KEY;
-  res.json({
-    status: 'ok',
-    api_key_set: !!key,
-    api_key_length: key ? key.length : 0,
-    api_key_start: key ? key.substring(0, 10) : 'niet ingesteld'
-  });
-});
-
-app.listen(PORT, () => {
-  console.log(`✅ ECKU website draait op http://localhost:${PORT}`);
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) {
-    console.warn('⚠️  ANTHROPIC_API_KEY is niet ingesteld — de AI-adviseur werkt niet zonder API-sleutel.');
-  } else {
-    console.log(`✅ API sleutel gevonden: ${key.length} tekens, begint met ${key.substring(0, 10)}`);
-  }
-});
+app.listen(PORT, () => console.log(`✅ ECKU website draait op http://localhost:${PORT}`));
