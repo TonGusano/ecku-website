@@ -1852,24 +1852,34 @@
           <div class="form-row">
             <div class="form-group">
               <label>Voornaam *</label>
-              <input type="text" placeholder="Jan" required />
+              <input name="Voornaam" type="text" placeholder="Jan" required />
             </div>
             <div class="form-group">
               <label>Achternaam *</label>
-              <input type="text" placeholder="Jansen" required />
+              <input name="Achternaam" type="text" placeholder="Jansen" required />
             </div>
           </div>
           <div class="form-group">
             <label>E-mailadres *</label>
-            <input type="email" placeholder="jan@voorbeeld.nl" required />
+            <input name="email" type="email" placeholder="jan@voorbeeld.nl" required />
           </div>
           <div class="form-group">
             <label>Telefoonnummer</label>
-            <input type="tel" placeholder="+31 6 12345678" />
+            <input name="Telefoonnummer" type="tel" placeholder="+31 6 12345678" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Straat en huisnummer *</label>
+              <input name="Straat en huisnummer" type="text" placeholder="Dorpsstraat 1" autocomplete="street-address" required />
+            </div>
+            <div class="form-group">
+              <label>Postcode *</label>
+              <input name="Postcode" type="text" placeholder="1422 AB" autocomplete="postal-code" required />
+            </div>
           </div>
           <div class="form-group">
             <label>Woonplaats *</label>
-            <select required>
+            <select name="Woonplaats" required>
               <option value="">Selecteer...</option>
               <option>De Kwakel</option>
               <option>Uithoorn</option>
@@ -1878,7 +1888,7 @@
           </div>
           <div class="form-group">
             <label>Ik wil ook...</label>
-            <select>
+            <select name="Ik wil ook">
               <option value="">Alleen lid worden</option>
               <option>Lid worden + energiecoach volgen</option>
               <option>Lid worden + vrijwilliger worden</option>
@@ -1887,7 +1897,7 @@
           </div>
           <div class="form-group">
             <label>Opmerking of vraag</label>
-            <textarea rows="3" placeholder="Bijv. ik ben geïnteresseerd in het Legmeer project..."></textarea>
+            <textarea name="Opmerking" rows="3" placeholder="Bijv. ik ben geïnteresseerd in het Legmeer project..."></textarea>
           </div>
           <button type="submit" class="btn btn-green">Aanmelden als lid ⚡</button>
           <p style="font-size:12px;color:var(--muted);">* Verplichte velden. Je gegevens worden niet gedeeld met derden.</p>
@@ -2278,14 +2288,16 @@
       <div class="reveal-r">
         <div class="newsletter-form">
           <h3>Schrijf je in</h3>
-          <form onsubmit="handleNewsletter(event)">
+          <form action="https://ecku.us7.list-manage.com/subscribe/post?u=73216b7c25984cda1ffeee647&amp;id=ff7b47fb44&amp;f_id=00fca3e4f0" method="post" target="_blank">
+            <input type="hidden" name="tags" value="8987517">
+            <div style="position:absolute;left:-5000px;" aria-hidden="true"><input type="text" name="b_73216b7c25984cda1ffeee647_ff7b47fb44" tabindex="-1" value=""></div>
             <div class="form-group" style="margin-bottom:14px;">
               <label style="color:rgba(255,255,255,.7);">Naam</label>
-              <input type="text" placeholder="Jouw naam" style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2);" />
+              <input name="FNAME" type="text" placeholder="Jouw naam" style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2);" />
             </div>
             <div class="form-group" style="margin-bottom:14px;">
               <label style="color:rgba(255,255,255,.7);">E-mailadres *</label>
-              <input type="email" placeholder="jouw@email.nl" required style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2);" />
+              <input name="EMAIL" type="email" placeholder="jouw@email.nl" required style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2);" />
             </div>
             <button type="submit" class="btn btn-yellow" style="width:100%;justify-content:center;margin-top:6px;">
               Aanmelden voor nieuwsbrief
@@ -2681,20 +2693,20 @@
           <div class="form-row">
             <div class="form-group">
               <label>Voornaam *</label>
-              <input type="text" placeholder="Jan" required />
+              <input name="Voornaam" type="text" placeholder="Jan" required />
             </div>
             <div class="form-group">
               <label>Achternaam *</label>
-              <input type="text" placeholder="Jansen" required />
+              <input name="Achternaam" type="text" placeholder="Jansen" required />
             </div>
           </div>
           <div class="form-group">
             <label>E-mailadres *</label>
-            <input type="email" placeholder="jan@voorbeeld.nl" required />
+            <input name="email" type="email" placeholder="jan@voorbeeld.nl" required />
           </div>
           <div class="form-group">
             <label>Onderwerp *</label>
-            <select required>
+            <select name="Onderwerp" required>
               <option value="">Kies een onderwerp</option>
               <option>Lid worden</option>
               <option>Energiecoach aanvragen</option>
@@ -2707,7 +2719,7 @@
           </div>
           <div class="form-group">
             <label>Bericht *</label>
-            <textarea rows="5" placeholder="Schrijf hier je bericht..." required></textarea>
+            <textarea name="Bericht" rows="5" placeholder="Schrijf hier je bericht..." required></textarea>
           </div>
           <button type="submit" class="btn btn-green">Verstuur bericht ⚡</button>
         </form>
@@ -2806,28 +2818,56 @@
   }
 
   /* -- Form handlers -- */
-  function handleLidForm(e) {
+  /* Sleutel van web3forms.com (openbaar bedoeld). Leeg = bezoeker verstuurt via het eigen mailprogramma. */
+  const WEB3FORMS_KEY = '';
+
+  function verstuurFormulier(e, onderwerp) {
     e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    btn.textContent = '✓ Aanmelding verstuurd!';
-    btn.style.background = '#2eaa5f';
+    const form = e.target;
+    const btn = form.querySelector('button[type=submit]');
+    const tekst = btn.textContent;
+    let melding = form.querySelector('.form-melding');
+    if (!melding) {
+      melding = document.createElement('p');
+      melding.className = 'form-melding';
+      melding.setAttribute('role', 'status');
+      melding.style.cssText = 'font-size:14px;font-weight:600;margin-top:10px;';
+      btn.insertAdjacentElement('afterend', melding);
+    }
+    const velden = Array.from(new FormData(form).entries());
+
+    if (!WEB3FORMS_KEY) {
+      const regels = velden.map(function (v) { return v[0] + ': ' + v[1]; }).join('\n');
+      window.location.href = 'mailto:info@ecku.nl?subject=' + encodeURIComponent(onderwerp) + '&body=' + encodeURIComponent(regels);
+      melding.textContent = 'Je mailprogramma wordt geopend. Klik daar op Verzenden. Lukt dat niet? Mail dan naar info@ecku.nl.';
+      return;
+    }
+
+    const data = Object.fromEntries(velden);
+    data.access_key = WEB3FORMS_KEY;
+    data.subject = onderwerp;
+    data.from_name = 'Website ECKU';
     btn.disabled = true;
-    setTimeout(() => { btn.textContent = 'Aanmelden als lid ⚡'; btn.style.background = ''; btn.disabled = false; e.target.reset(); }, 4000);
+    btn.textContent = 'Bezig met versturen…';
+    melding.textContent = '';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.success) throw new Error(r.message);
+        form.reset();
+        melding.textContent = '✓ Verstuurd. We nemen contact met je op.';
+      })
+      .catch(function () {
+        melding.textContent = 'Versturen is niet gelukt. Mail ons op info@ecku.nl.';
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = tekst; });
   }
-  function handleNewsletter(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    btn.textContent = '✓ Ingeschreven!';
-    btn.disabled = true;
-    setTimeout(() => { btn.textContent = 'Aanmelden voor nieuwsbrief'; btn.disabled = false; e.target.reset(); }, 4000);
-  }
-  function handleContact(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type=submit]');
-    btn.textContent = '✓ Bericht verstuurd!';
-    btn.disabled = true;
-    setTimeout(() => { btn.textContent = 'Verstuur bericht ⚡'; btn.disabled = false; e.target.reset(); }, 4000);
-  }
+  function handleLidForm(e) { verstuurFormulier(e, 'Aanmelding nieuw lid via de website'); }
+  function handleContact(e) { verstuurFormulier(e, 'Bericht via het contactformulier'); }
 </script>
 
 <!-- ══ CHAT STIJL + LOGICA ══════════════════════════════════════ -->
@@ -3147,7 +3187,11 @@
       });
     }
     stelIn();
-    window.addEventListener('load', stelIn);
+    window.addEventListener('load', function () {
+      stelIn();
+      var doel = location.hash && document.getElementById(location.hash.slice(1));
+      if (doel) doel.scrollIntoView();
+    });
     window.addEventListener('resize', stelIn);
     document.addEventListener('click', function (e) {
       if (e.target.closest('a[href^="#"]')) stelIn();
