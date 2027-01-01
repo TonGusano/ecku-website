@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jaarplan 2027 – ECKU</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root { --dark:#0c3d22; --mid:#1a6b3a; --yellow:#e8f045; --pale:#eef6e9; --text:#1f2d24; --muted:#566b5c; --line:#d5e3d3; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:transparent; }
+  body { font-family:'Inter', Arial, sans-serif; color:var(--text); line-height:1.55; padding:2px; }
+  .jp { max-width:1040px; margin:0 auto; background:#fff; border-radius:22px; overflow:hidden; border:1px solid var(--line); }
+
+  header { background:linear-gradient(135deg, var(--dark), var(--mid)); color:#fff; padding:40px 40px 34px; }
+  .label { display:inline-block; background:var(--yellow); color:var(--dark); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; border-radius:100px; padding:5px 14px; }
+  h1 { font-size:clamp(30px,5vw,48px); font-weight:900; line-height:1.1; margin:14px 0 12px; }
+  header p { max-width:760px; font-size:17px; color:rgba(255,255,255,.92); }
+
+  .pijlers { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:24px 40px; background:var(--pale); }
+  .pijler { background:#fff; border-radius:14px; padding:16px 18px; display:flex; gap:12px; align-items:center; font-weight:700; color:var(--dark); font-size:15px; line-height:1.35; }
+  .pijler span { font-size:28px; }
+
+  section { padding:34px 40px; }
+  h2 { font-size:24px; font-weight:800; color:var(--dark); margin-bottom:18px; }
+
+  .doelen { display:grid; gap:16px; }
+  .doel { border:1px solid var(--line); border-radius:16px; overflow:hidden; display:grid; grid-template-columns:290px 1fr; }
+  .doel-kop { background:var(--dark); color:#fff; padding:22px; }
+  .nr { display:inline-flex; width:38px; height:38px; border-radius:50%; background:var(--yellow); color:var(--dark); font-weight:900; font-size:18px; align-items:center; justify-content:center; margin-bottom:12px; }
+  .doel-kop h3 { font-size:19px; line-height:1.3; font-weight:800; }
+  .doel-body { padding:20px 24px; }
+  ul { list-style:none; }
+  li { position:relative; padding-left:20px; margin-bottom:6px; font-size:15px; }
+  li::before { content:''; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:50%; background:var(--mid); }
+  li b { font-size:12px; background:var(--yellow); color:var(--dark); border-radius:100px; padding:2px 9px; margin-left:6px; white-space:nowrap; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .chip { background:var(--pale); border-radius:10px; padding:7px 12px; font-size:13px; color:var(--dark); font-weight:600; }
+  .chip small { display:block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+
+  .kalender { display:grid; grid-template-columns:210px repeat(4,1fr); gap:6px; font-size:13px; align-items:stretch; }
+  .kalender > div { border-radius:8px; padding:9px 10px; min-height:40px; display:flex; align-items:center; }
+  .q { background:var(--dark); color:#fff; font-weight:800; justify-content:center; }
+  .naam { background:var(--pale); font-weight:700; color:var(--dark); }
+  .leeg { background:#f6f8f5; }
+  .actie { background:var(--yellow); color:var(--dark); font-weight:700; line-height:1.3; }
+  .door { background:#cfe6c4; color:var(--dark); font-weight:600; justify-content:center; text-align:center; }
+
+  footer { background:var(--pale); padding:20px 40px; font-size:14px; color:var(--muted); }
+
+  @media (max-width:760px) {
+    header, section, footer { padding-left:18px; padding-right:18px; }
+    .pijlers { grid-template-columns:1fr; padding:18px; }
+    .doel { grid-template-columns:1fr; }
+    .doel-kop { display:flex; gap:14px; align-items:center; padding:16px 18px; }
+    .nr { margin:0; flex-shrink:0; }
+    .doel-body { padding:16px 18px; }
+    .kalender { grid-template-columns:repeat(4,1fr); gap:4px; font-size:11px; }
+    .kalender > div { padding:6px 5px; min-height:34px; }
+    .kalender .hoek { display:none; }
+    .kalender .naam { grid-column:1 / -1; margin-top:8px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<div class="jp" id="jaarplan">
+
+  <header>
+    <span class="label">Jaarplan 2027</span>
+    <h1>Onze missie</h1>
+    <p>De ECKU is van en voor onze bewoners en ondernemers in Uithoorn en De Kwakel. Samen dragen we bij aan een duurzame en aardgasvrije gemeente. Zo houden we de voordelen van duurzame energie in eigen hand en in onze eigen straat.</p>
+  </header>
+
+  <div class="pijlers">
+    <div class="pijler"><span>💶</span>Lagere energiekosten en meer grip op het verbruik</div>
+    <div class="pijler"><span>☀️</span>Lokaal groene stroom opwekken en opslaan</div>
+    <div class="pijler"><span>🤝</span>Iedereen kan meedoen, ook met een kleine beurs</div>
+  </div>
+
+  <section>
+    <h2>Vijf doelstellingen voor 2027</h2>
+    <div class="doelen">
+
+      <article class="doel">
+        <div class="doel-kop"><div class="nr">1</div><h3>Bewoners van de Legmeer ondersteunen om in 2041 gasloos te worden</h3></div>
+        <div class="doel-body">
+          <ul>
+            <li>Bewoners werven voor de werkgroep <b>Q1</b></li>
+            <li>Onderzoeksvoorstel opstellen, uitvoeren en presenteren aan de gemeente <b>Q2</b></li>
+            <li>Samen doelen, samenstelling, verslaglegging en activiteiten vaststellen</li>
+            <li>Periodiek overleg organiseren <b>elk kwartaal</b></li>
+            <li>Communicatie</li>
+            <li>Regelmatig afstemmen met de gemeente</li>
+          </ul>
+          <div class="meta"><div class="chip"><small>Wie</small>Werkgroep Legmeer o.l.v. Richard (ad interim)</div></div>
+        </div>
+      </article>
+
+      <article class="doel">
+        <div class="doel-kop"><div class="nr">2</div><h3>Minder energiegebruik door de inzet van energiecoaches</h3></div>
+        <div class="doel-body">
+          <ul>
+            <li>Energiecoaches opleiden</li>
+            <li>Extra aandacht voor huishoudens met energiearmoede</li>
+            <li>Regelmatig afstemmen met de gemeente</li>
+            <li>Communicatie</li>
+          </ul>
+          <div class="meta"><div class="chip"><small>Wie</small>Team energiecoaches o.l.v. Rob</div></div>
+        </div>
+      </article>
+
+      <article class="doel">
+        <div class="doel-kop"><div class="nr">3</div><h3>Samenwerking met ondernemers versterken</h3></div>
+        <div class="doel-body">
+          <ul>
+            <li>Deelnemen aan de werkgroep Energietransitie, met gemeente en werkgevers</li>
+            <li>Activiteiten opstellen</li>
+          </ul>
+          <div class="meta"><div class="chip"><small>Wie</small>Abram en Ans</div><div class="chip"><small>Planning</small>Q1</div></div>
+        </div>
+      </article>
+
+      <article class="doel">
+        <div class="doel-kop"><div class="nr">4</div><h3>VvE’s stimuleren om te verduurzamen</h3></div>
+        <div class="doel-body">
+          <ul>
+            <li>Plan van aanpak maken</li>
+            <li>Bijeenkomsten organiseren om draagvlak te creëren</li>
+            <li>Minimaal 3 VvE’s een stap verder brengen</li>
+          </ul>
+          <div class="meta"><div class="chip"><small>Planning</small>3x gedurende het jaar</div></div>
+        </div>
+      </article>
+
+      <article class="doel">
+        <div class="doel-kop"><div class="nr">5</div><h3>Solar carport</h3></div>
+        <div class="doel-body">
+          <ul>
+            <li>Rapport van de gemeente afwachten</li>
+            <li>Vervolgstappen bepalen op basis van het rapport</li>
+          </ul>
+          <div class="meta"><div class="chip"><small>Planning</small>April 2027</div></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <h2>Het jaar in één oogopslag</h2>
+    <div class="kalender">
+      <div class="hoek"></div><div class="q">Q1</div><div class="q">Q2</div><div class="q">Q3</div><div class="q">Q4</div>
+
+      <div class="naam">1 · Legmeer gasloos</div>
+      <div class="actie">Werven en overleg</div><div class="actie">Onderzoeks&shy;voorstel en overleg</div><div class="door">Overleg</div><div class="door">Overleg</div>
+
+      <div class="naam">2 · Energiecoaches</div>
+      <div class="door" style="grid-column:span 4;">Opleiden en begeleiden</div>
+
+      <div class="naam">3 · Ondernemers</div>
+      <div class="actie">Werkgroep en activiteiten</div><div class="leeg"></div><div class="leeg"></div><div class="leeg"></div>
+
+      <div class="naam">4 · VvE’s</div>
+      <div class="door" style="grid-column:span 4;">Drie bijeenkomsten verdeeld over het jaar</div>
+
+      <div class="naam">5 · Solar carport</div>
+      <div class="leeg"></div><div class="actie">April: rapport</div><div class="door">Vervolg</div><div class="door">Vervolg</div>
+    </div>
+  </section>
+
+  <footer>Wij werken samen met gemeente en bedrijven om zoveel mogelijk synergie te bereiken.</footer>
+</div>
+
+<script>
+  // Hoogte doorgeven aan de pagina waarin dit overzicht is ingebouwd (iframe)
+  (function () {
+    var el = document.getElementById('jaarplan');
+    function meld() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ eckuJaarplan: true, hoogte: Math.ceil(el.getBoundingClientRect().height) + 4 }, '*');
+      }
+    }
+    if (window.ResizeObserver) new ResizeObserver(meld).observe(el);
+    window.addEventListener('load', meld);
+    meld();
+  })();
+</script>
+</body>
+</html>
