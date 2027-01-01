@@ -3136,5 +3136,23 @@
     }
   })();
   </script>
+<script>
+  /* Menuknoppen: zorg dat het begin van een onderdeel net onder de vaste kop valt */
+  (function () {
+    var kop = document.querySelector('header');
+    function stelIn() {
+      document.querySelectorAll('section[id]').forEach(function (s) {
+        var ruimte = parseFloat(getComputedStyle(s).paddingTop) || 0;
+        s.style.scrollMarginTop = (kop.offsetHeight - ruimte + 12) + 'px';
+      });
+    }
+    stelIn();
+    window.addEventListener('load', stelIn);
+    window.addEventListener('resize', stelIn);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[href^="#"]')) stelIn();
+    }, true);
+  })();
+</script>
 </body>
 </html>
