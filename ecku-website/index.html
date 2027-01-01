@@ -934,6 +934,12 @@
       /* Resultaten blok padding */
       #bespaar-resultaat { padding: 20px 16px !important; }
     }
+    /* Fotorij: op de telefoon onder elkaar, elke foto helemaal zichtbaar */
+    @media (max-width: 760px) {
+      .photo-strip { grid-template-columns: 1fr !important; }
+      .photo-strip .photo-box { height: auto !important; }
+      .photo-strip .photo-box img { height: auto !important; display: block; }
+    }
   </style>
 </head>
 <body>
@@ -2027,7 +2033,7 @@
     </div>
 
     <!-- Photo strip -->
-    <div class="reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;">
+    <div class="reveal photo-strip" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;">
       <div class="photo-box" style="height:180px;padding:0;overflow:hidden;">
         <img src="images/Energiedag.png" alt="Energiedag" style="width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;" />
       </div>
