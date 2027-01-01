@@ -80,12 +80,11 @@
   }
 
   vragen.forEach(function (q) {
-    if (gekozen === '') gekozen = q.c;
     if (Array.prototype.some.call(keuzes.children, function (k) { return k.textContent === q.c; })) return;
     var knop = document.createElement('button');
     knop.type = 'button';
     knop.textContent = q.c;
-    knop.addEventListener('click', function () { gekozen = q.c; zoek.value = ''; ververs(); });
+    knop.addEventListener('click', function () { gekozen = (gekozen === q.c && !zoek.value) ? '' : q.c; zoek.value = ''; ververs(); });
     keuzes.appendChild(knop);
   });
   zoek.addEventListener('input', ververs);
