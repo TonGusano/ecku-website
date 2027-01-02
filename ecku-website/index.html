@@ -819,7 +819,8 @@
       box-shadow: var(--shadow);
       border: 2px solid var(--border);
     }
-    #ecku-map { width: 100%; height: 100%; }
+    /* isolation: de lagen van de kaart blijven onder de vaste kop */
+    #ecku-map { width: 100%; height: 100%; position: relative; z-index: 0; isolation: isolate; }
 
     /* ══════════════════════════════════════════════════════
        CTA BANNER
